@@ -1,28 +1,280 @@
 {
-  "gerado_em": "2026-12-10T16:38:19.985101+00:00",
-  "total_emendas": 0,
-  "valor_total_reais": 0,
-  "por_natureza_instituicao": {},
-  "top_10_deputados_emendas": [],
+  "gerado_em": "2026-12-10T18:17:16.978970+00:00",
+  "total_emendas_extraidas": 2000,
+  "valor_total_reais": 437018197.26,
+  "deputados_conferidos": 30,
+  "deputados_com_divergencia": 0,
+  "observacao_natureza_deduzida": "O relatório 'EMENDAS POR AUTOR (GERAL)' da Ales informa apenas a Natureza de Despesa Beneficiada; por isso as duas colunas de Natureza deduzida permanecem em branco.",
+  "por_natureza_instituicao": {
+    "": 2000
+  },
+  "top_15_municipios": [
+    [
+      "",
+      2000
+    ]
+  ],
   "vazios_por_coluna_principal": {
     "Ação": 0,
     "Valor": 0,
     "Texto da emenda": 0,
     "Deputado": 0,
     "Partido": 0,
-    "Município contemplado": 0,
-    "Instituição contemplada": 0,
-    "Natureza da instituição": 0,
-    "Fonte (nome)": 0,
-    "Fonte (número)": 0,
+    "Município contemplado": 2000,
+    "Instituição contemplada": 2000,
+    "Natureza da instituição": 2000,
+    "Fonte (nome)": 2000,
+    "Fonte (número)": 1,
     "Número da emenda (número)": 0,
-    "Programa beneficiado (nome)": 0,
-    "Programa beneficiado (número)": 0,
-    "Natureza do programa beneficiado (nome)": 0,
+    "Programa beneficiado (nome)": 3,
+    "Programa beneficiado (número)": 3,
+    "Natureza do programa beneficiado (nome)": 2000,
     "Natureza do programa beneficiado (número)": 0,
-    "Programa de trabalho deduzido (nome)": 0,
+    "Programa de trabalho deduzido (nome)": 2000,
     "Programa de trabalho deduzido (número)": 0,
-    "Natureza deduzida (nome)": 0,
-    "Natureza deduzida (número)": 0
-  }
+    "Natureza deduzida (nome)": 2000,
+    "Natureza deduzida (número)": 2000
+  },
+  "conferencia_por_deputado": [
+    {
+      "deputado": "Dep. Adilson Espindula",
+      "qtd_pdf": 53,
+      "qtd_extraida": 53,
+      "valor_pdf": 14510500.73,
+      "valor_extraido": 14510500.73,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Alcântaro Filho",
+      "qtd_pdf": 37,
+      "qtd_extraida": 37,
+      "valor_pdf": 14500000.0,
+      "valor_extraido": 14500000.0,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Alexandre Xambinho",
+      "qtd_pdf": 61,
+      "qtd_extraida": 61,
+      "valor_pdf": 14510500.73,
+      "valor_extraido": 14510500.73,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Allan Ferreira",
+      "qtd_pdf": 86,
+      "qtd_extraida": 86,
+      "valor_pdf": 14510500.72,
+      "valor_extraido": 14510500.72,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Bispo Alves",
+      "qtd_pdf": 26,
+      "qtd_extraida": 26,
+      "valor_pdf": 14255000.0,
+      "valor_extraido": 14255000.0,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Callegari",
+      "qtd_pdf": 42,
+      "qtd_extraida": 42,
+      "valor_pdf": 14510500.73,
+      "valor_extraido": 14510500.73,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Camila Valadão",
+      "qtd_pdf": 141,
+      "qtd_extraida": 141,
+      "valor_pdf": 14510500.36,
+      "valor_extraido": 14510500.36,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Capitão Assumção",
+      "qtd_pdf": 59,
+      "qtd_extraida": 59,
+      "valor_pdf": 14510500.72,
+      "valor_extraido": 14510500.72,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Coronel Weliton",
+      "qtd_pdf": 69,
+      "qtd_extraida": 69,
+      "valor_pdf": 14510500.73,
+      "valor_extraido": 14510500.73,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Dary Pagung",
+      "qtd_pdf": 51,
+      "qtd_extraida": 51,
+      "valor_pdf": 14510500.72,
+      "valor_extraido": 14510500.72,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Delegado Danilo Bahiense",
+      "qtd_pdf": 162,
+      "qtd_extraida": 162,
+      "valor_pdf": 14480500.73,
+      "valor_extraido": 14480500.73,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Denninho Silva",
+      "qtd_pdf": 9,
+      "qtd_extraida": 9,
+      "valor_pdf": 14510500.73,
+      "valor_extraido": 14510500.73,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Dr. Bruno Resende",
+      "qtd_pdf": 76,
+      "qtd_extraida": 76,
+      "valor_pdf": 14510500.0,
+      "valor_extraido": 14510500.0,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Engenheiro José Esmeraldo",
+      "qtd_pdf": 82,
+      "qtd_extraida": 82,
+      "valor_pdf": 14510500.73,
+      "valor_extraido": 14510500.73,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Fabio Duarte",
+      "qtd_pdf": 24,
+      "qtd_extraida": 24,
+      "valor_pdf": 14510500.72,
+      "valor_extraido": 14510500.72,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Gandini",
+      "qtd_pdf": 37,
+      "qtd_extraida": 37,
+      "valor_pdf": 14510500.73,
+      "valor_extraido": 14510500.73,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Hudson Leal",
+      "qtd_pdf": 19,
+      "qtd_extraida": 19,
+      "valor_pdf": 14510500.73,
+      "valor_extraido": 14510500.73,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Iriny Lopes",
+      "qtd_pdf": 93,
+      "qtd_extraida": 93,
+      "valor_pdf": 14510000.0,
+      "valor_extraido": 14510000.0,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Janete de Sá",
+      "qtd_pdf": 113,
+      "qtd_extraida": 113,
+      "valor_pdf": 14510500.73,
+      "valor_extraido": 14510500.73,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. João Coser",
+      "qtd_pdf": 40,
+      "qtd_extraida": 40,
+      "valor_pdf": 14510500.0,
+      "valor_extraido": 14510500.0,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Lucas Polese",
+      "qtd_pdf": 177,
+      "qtd_extraida": 177,
+      "valor_pdf": 14510500.0,
+      "valor_extraido": 14510500.0,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Marcelo Santos",
+      "qtd_pdf": 56,
+      "qtd_extraida": 56,
+      "valor_pdf": 14510500.0,
+      "valor_extraido": 14510500.0,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Marcos Madureira",
+      "qtd_pdf": 8,
+      "qtd_extraida": 8,
+      "valor_pdf": 14510500.73,
+      "valor_extraido": 14510500.73,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Mazinho dos Anjos",
+      "qtd_pdf": 87,
+      "qtd_extraida": 87,
+      "valor_pdf": 14510182.0,
+      "valor_extraido": 14510182.0,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Pablo Muribeca",
+      "qtd_pdf": 47,
+      "qtd_extraida": 47,
+      "valor_pdf": 16510500.36,
+      "valor_extraido": 16510500.36,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Raquel Lessa",
+      "qtd_pdf": 114,
+      "qtd_extraida": 114,
+      "valor_pdf": 14510500.73,
+      "valor_extraido": 14510500.73,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Sergio Meneguelli",
+      "qtd_pdf": 151,
+      "qtd_extraida": 151,
+      "valor_pdf": 14510500.72,
+      "valor_extraido": 14510500.72,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Tyago Hoffmann",
+      "qtd_pdf": 19,
+      "qtd_extraida": 19,
+      "valor_pdf": 14510500.72,
+      "valor_extraido": 14510500.72,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Vandinho Leite",
+      "qtd_pdf": 53,
+      "qtd_extraida": 53,
+      "valor_pdf": 14510500.73,
+      "valor_extraido": 14510500.73,
+      "status": "OK"
+    },
+    {
+      "deputado": "Dep. Zé Preto",
+      "qtd_pdf": 8,
+      "qtd_extraida": 8,
+      "valor_pdf": 14510500.73,
+      "valor_extraido": 14510500.73,
+      "status": "OK"
+    }
+  ]
 }
