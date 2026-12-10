@@ -1,1 +1,6 @@
-
+{
+  "nome_projeto": "emendas_orcamento_es_2027",
+  "pdf_url": "https://www.al.es.gov.br/appdata/anexos_internet/DiariosPDF/2026/DPL______04.12.2026_C.pdf",
+  "usar_api_cnpj": true,
+  "delay_api_cnpj_seg": 0.6
+}
