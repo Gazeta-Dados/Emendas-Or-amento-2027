@@ -1,1 +1,33 @@
-
+{
+  "fontes": {
+    "500": "Recursos não Vinculados de Impostos",
+    "501": "Outros Recursos não Vinculados",
+    "600": "Transferências Fundo a Fundo de Recursos do SUS - Governo Federal (Manutenção)",
+    "601": "Transferências Fundo a Fundo de Recursos do SUS - Governo Federal (Estruturação)",
+    "621": "Transferências Fundo a Fundo de Recursos do SUS - Governo Estadual",
+    "700": "Outras Transferências de Convênios ou Instrumentos Congêneres da União",
+    "704": "Transferência da União Referente a Compensações Financeiras de Recursos Naturais",
+    "705": "Transferência dos Estados Referente a Compensações Financeiras de Recursos Naturais",
+    "706": "Transferência Especial da União",
+    "750": "Recursos da Contribuição de Intervenção no Domínio Econômico - CIDE",
+    "753": "Recursos Provenientes de Taxas, Contribuições e Preços Públicos",
+    "754": "Recursos de Operações de Crédito",
+    "759": "Recursos Vinculados a Fundos"
+  },
+  "naturezas": {
+    "3.3.40.41.00": "Contribuições (Transferências a Municípios)",
+    "3.3.50.41.00": "Contribuições",
+    "3.3.50.43.00": "Subvenções Sociais",
+    "3.3.90.30.00": "Material de Consumo",
+    "3.3.90.32.00": "Material, Bem ou Serviço para Distribuição Gratuita",
+    "3.3.90.36.00": "Outros Serviços de Terceiros - Pessoa Física",
+    "3.3.90.39.00": "Outros Serviços de Terceiros - Pessoa Jurídica",
+    "3.3.90.40.00": "Serviços de Tecnologia da Informação e Comunicação - Pessoa Jurídica",
+    "4.4.40.42.00": "Auxílios (Transferências a Municípios)",
+    "4.4.50.42.00": "Auxílios (Entidades Privadas sem Fins Lucrativos)",
+    "4.4.90.51.00": "Obras e Instalações",
+    "4.4.90.52.00": "Equipamentos e Material Permanente",
+    "9.9.99.99.00": "Reserva de Contingência"
+  },
+  "programas_trabalho": {}
+}
