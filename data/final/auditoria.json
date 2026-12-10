@@ -1,0 +1,28 @@
+{
+  "gerado_em": "2026-12-10T16:19:31.456619+00:00",
+  "total_emendas": 0,
+  "valor_total_reais": 0,
+  "por_natureza_instituicao": {},
+  "top_10_deputados_emendas": [],
+  "vazios_por_coluna_principal": {
+    "Ação": 0,
+    "Valor": 0,
+    "Texto da emenda": 0,
+    "Deputado": 0,
+    "Partido": 0,
+    "Município contemplado": 0,
+    "Instituição contemplada": 0,
+    "Natureza da instituição": 0,
+    "Fonte (nome)": 0,
+    "Fonte (número)": 0,
+    "Número da emenda (número)": 0,
+    "Programa beneficiado (nome)": 0,
+    "Programa beneficiado (número)": 0,
+    "Natureza do programa beneficiado (nome)": 0,
+    "Natureza do programa beneficiado (número)": 0,
+    "Programa de trabalho deduzido (nome)": 0,
+    "Programa de trabalho deduzido (número)": 0,
+    "Natureza deduzida (nome)": 0,
+    "Natureza deduzida (número)": 0
+  }
+}
