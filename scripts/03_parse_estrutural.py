@@ -60,6 +60,8 @@ def extrair_nome_por_codigo(bloco: str, codigo: str, outro_codigo: str) -> str:
         return ""
 
     desc = norm_espacos(m.group(1))
+    # Evita capturar trechos de outra coluna que começam após " DA SEP" ou " DO ES"
+    desc = re.split(r"\s+(?:DA\s+SEP|DO\s+ES)\b", desc, maxsplit=1, flags=re.IGNORECASE)[0]
     # Remove eventuais restos de códigos órfãos no final
     desc = re.sub(r"\s*[-,]\s*$", "", desc).strip()
     return desc
