@@ -1,7 +1,6 @@
 name: Pipeline Emendas Orçamento ES 2027
 
 on:
-  # Permite disparo manual na aba "Actions" do GitHub escolhendo qual bloco rodar
   workflow_dispatch:
     inputs:
       bloco:
@@ -18,11 +17,9 @@ on:
           - 05_build
           - 04_e_05
 
-# Permissão necessária para que o GitHub Actions consiga fazer commit e push na branch
 permissions:
   contents: write
 
-# Evita execuções simultâneas que possam gerar conflito de commit nos arquivos de dados
 concurrency:
   group: pipeline-emendas-es-2027
   cancel-in-progress: false
@@ -30,7 +27,6 @@ concurrency:
 jobs:
   executar:
     runs-on: ubuntu-latest
-    # Tempo limite generoso para cobrir a primeira rodada com consultas de CNPJ
     timeout-minutes: 45
 
     steps:
@@ -69,19 +65,17 @@ jobs:
 
       - name: Commit e push automático dos arquivos gerados
         run: |
-          # Configura a identidade do bot do GitHub Actions
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          # Adiciona ao stage as pastas data e input, se existirem
           if [ -d "data" ]; then
             git add data/
           fi
+
           if [ -d "input" ]; then
             git add -A input/
           fi
 
-          # Só cria commit se houver alterações reais nos arquivos
           if ! git diff --staged --quiet; then
             git commit -m "Atualiza dados das emendas (${{ inputs.bloco }})"
             git pull --rebase
