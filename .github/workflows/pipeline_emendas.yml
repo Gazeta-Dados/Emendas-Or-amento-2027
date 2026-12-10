@@ -1,1 +1,63 @@
+name: Pipeline Emendas Orçamento ES 2027
 
+on:
+  workflow_dispatch:
+    inputs:
+      bloco:
+        description: "Qual bloco executar?"
+        required: true
+        default: "todos"
+        type: choice
+        options:
+          - todos
+          - 01_ingest
+          - 02_split
+          - 03_parse
+          - 04_enrich
+          - 05_build
+
+permissions:
+  contents: write
+
+jobs:
+  executar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Bloco 1 - Coleta e extração do PDF
+        if: inputs.bloco == 'todos' || inputs.bloco == '01_ingest'
+        run: python scripts/01_ingest_pdf.py
+
+      - name: Bloco 2 - Recorte das emendas
+        if: inputs.bloco == 'todos' || inputs.bloco == '02_split'
+        run: python scripts/02_split_emendas.py
+
+      - name: Bloco 3 - Extração estrutural
+        if: inputs.bloco == 'todos' || inputs.bloco == '03_parse'
+        run: python scripts/03_parse_estrutural.py
+
+      - name: Bloco 4 - Enriquecimento (dicionários e CNPJ)
+        if: inputs.bloco == 'todos' || inputs.bloco == '04_enrich'
+        run: python scripts/04_enrich_entidades.py
+
+      - name: Bloco 5 - Consolidação e auditoria
+        if: inputs.bloco == 'todos' || inputs.bloco == '05_build'
+        run: python scripts/05_build_outputs.py
+
+      - name: Commit automático dos arquivos gerados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --staged --quiet || git commit -m "Atualiza dados emendas (${{ inputs.bloco }})"
+          git push
