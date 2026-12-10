@@ -76,14 +76,14 @@ jobs:
           # Garante que a pasta data existe antes de adicionar ao stage
           if [ -d "data" ]; then
             git add data/
+            if [ -d "input" ]; then git add -A input/; fi logo abaixo de git add data/
           fi
 
-          # Só cria commit e envia se houver alterações reais nos arquivos
-          if ! git diff --staged --quiet; then
-            git commit -m "Atualiza dados das emendas (${{ inputs.bloco }})"
-            # Sincroniza caso algum arquivo de config tenha sido editado durante a execução
-            git pull --rebase
-            git push
-          else
-            echo "Nenhuma alteração detectada em data/. Nada para commitar."
-          fi
+          # Só cria commit se houver alterações reais nos arquivos
+      if ! git diff --staged --quiet; then
+        git commit -m "Atualiza dados das emendas (${{ inputs.bloco }})"
+        git pull --rebase
+        git push
+      else
+        echo "Nenhuma alteração detectada para commitar."
+      fi
