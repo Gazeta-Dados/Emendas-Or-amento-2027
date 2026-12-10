@@ -51,41 +51,41 @@ def main() -> None:
 
     linhas_finais = []
     for reg in registros:
-        enr = enriquecimento.get(str(reg["indice_bloco"]), {})
+        enr = enriquecimento.get(str(reg.get("indice_bloco", "")), {})
         uo_ben_desc = (
-            f"{reg['uo_beneficiada_numero']} - {reg['uo_beneficiada_nome']}".strip(" -")
+            f"{reg.get('uo_beneficiada_numero', '')} - {reg.get('uo_beneficiada_nome', '')}".strip(" -")
             if reg.get("uo_beneficiada_numero")
             else ""
         )
 
         linhas_finais.append(
             {
-                "Ação": reg["acao"],
-                "Valor": reg["valor"],
-                "Texto da emenda": reg["texto_emenda"],
-                "Deputado": reg["deputado"],
-                "Partido": reg["partido"],
+                "Ação": reg.get("acao", ""),
+                "Valor": reg.get("valor", 0.0),
+                "Texto da emenda": reg.get("texto_emenda", ""),
+                "Deputado": reg.get("deputado", ""),
+                "Partido": reg.get("partido", ""),
                 "Município contemplado": enr.get("municipio_contemplado", ""),
                 "Instituição contemplada": enr.get("instituicao_contemplada", ""),
                 "Natureza da instituição": enr.get("natureza_instituicao", ""),
                 "Fonte (nome)": enr.get("fonte_nome", ""),
-                "Fonte (número)": reg["fonte_numero"],
-                "Número da emenda (número)": reg["numero_emenda"],
-                "Programa beneficiado (nome)": reg["programa_beneficiado_nome"],
-                "Programa beneficiado (número)": reg["programa_beneficiado_numero"],
+                "Fonte (número)": reg.get("fonte_numero", ""),
+                "Número da emenda (número)": reg.get("numero_emenda", ""),
+                "Programa beneficiado (nome)": reg.get("programa_beneficiado_nome", ""),
+                "Programa beneficiado (número)": reg.get("programa_beneficiado_numero", ""),
                 "Natureza do programa beneficiado (nome)": enr.get("natureza_beneficiada_nome", ""),
-                "Natureza do programa beneficiado (número)": reg["natureza_beneficiada_numero"],
+                "Natureza do programa beneficiado (número)": reg.get("natureza_beneficiada_numero", ""),
                 "Programa de trabalho deduzido (nome)": enr.get("pt_deduzido_nome", ""),
-                "Programa de trabalho deduzido (número)": reg["pt_deduzido_numero"],
+                "Programa de trabalho deduzido (número)": reg.get("pt_deduzido_numero", ""),
                 "Natureza deduzida (nome)": enr.get("natureza_deduzida_nome", ""),
-                "Natureza deduzida (número)": reg["natureza_deduzida_numero"],
-                "CNPJ": reg["cnpj"],
-                "Micro-região": reg["microrregiao"],
+                "Natureza deduzida (número)": reg.get("natureza_deduzida_numero", ""),
+                "CNPJ": reg.get("cnpj", ""),
+                "Micro-região": reg.get("microrregiao", ""),
                 "UO beneficiada": uo_ben_desc,
-                "Programa de trabalho beneficiado (número)": reg["pt_beneficiado_numero"],
-                "Justificativa": reg["justificativa"],
+                "Programa de trabalho beneficiado (número)": reg.get("pt_beneficiado_numero", ""),
+                "Justificativa": reg.get("justificativa", ""),
                 "Origem classificação instituição": enr.get("origem_classificacao", ""),
-                "Página inicial": reg["pagina_inicial"],
+                "Página inicial": reg.get("pagina_inicial", ""),
             }
         )
 
