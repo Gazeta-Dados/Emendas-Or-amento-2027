@@ -7,14 +7,10 @@ PARSED_DIR = Path("data/03_parsed")
 OUT_PATH = PARSED_DIR / "emendas_estruturadas.json"
 ERRORS_PATH = PARSED_DIR / "erros_parse.json"
 
-ROW_ORCAMENTO_RE = re.compile(
-    r"(?P<uo>\d{4,6})\s+"
-    r"(?P<pt>\d{2}\.\d{3}\.\d{4}\.\d{4})\s+"
-    r"(?P<natureza>\d\.\d\.\d{2}\.\d{2}(?:\.\d{2})?)\s+"
-    r"(?P<fonte>\d{3,4})\s+"
-    r"(?:(?P<esfera>[FSIO])\s+)?"
-    r"(?P<valor>\d{1,3}(?:\.\d{3})*,\d{2})"
-)
+# Padrão dos códigos de Projeto Deduzido / Beneficiado (ex.: 80104.04.122.0800.0995, 35101.26.244.0859.Χ.XXX)
+PT_CODE_RE = re.compile(r"\b\d{5}\.[0-9XΧ\.]{6,22}\b")
+VALOR_RE = re.compile(r"\b\d{1,3}(?:\.\d{3})*,\d{2}\b")
+CNPJ_RE = re.compile(r"\b\d{2}\.\d{3}\.\d{3}[/\.]\d{4}[-/]\d{2}\b")
 
 
 def norm_espacos(texto: str | None) -> str:
@@ -27,149 +23,233 @@ def valor_br_para_float(valor_str: str) -> float:
     return float(valor_str.replace(".", "").replace(",", "."))
 
 
-def extrair_campo(padrao: str, texto: str, flags: int = re.IGNORECASE) -> str:
-    m = re.search(padrao, texto, flags)
-    return norm_espacos(m.group(1)) if m else ""
+def extrair_partes_pt(pt_code: str) -> dict:
+    """Decompõe códigos como 47901.08.244.0191.2239 em UO, Programa e Ação."""
+    if not pt_code:
+        return {"uo": "", "programa": "", "acao": ""}
+    # Trata casos raros com 3 pontos seguidos (ex.: 80104...0800.0995)
+    if "..." in pt_code:
+        m = re.match(r"^(\d{5})\.{2,3}(\d{4})\.([0-9XΧ]{4})$", pt_code)
+        if m:
+            return {"uo": m.group(1), "programa": m.group(2), "acao": m.group(3)}
+    partes = pt_code.split(".")
+    uo = partes[0] if len(partes) >= 1 else ""
+    programa = partes[3] if len(partes) >= 4 else ""
+    acao = ".".join(partes[4:]) if len(partes) >= 5 else ""
+    return {"uo": uo, "programa": programa, "acao": acao}
 
 
-def extrair_linhas_orcamento(bloco: str) -> list[dict]:
-    linhas = []
-    for m in ROW_ORCAMENTO_RE.finditer(bloco):
-        d = m.groupdict()
-        d["valor_num"] = valor_br_para_float(d["valor"])
-        linhas.append(d)
-    return linhas
+def extrair_nome_por_codigo(bloco: str, codigo: str, outro_codigo: str) -> str:
+    """
+    Extrai a descrição vinculada a um código (UO, Programa ou Ação) dentro de um bloco
+    de duas colunas, ignorando o trecho pertencente ao outro código.
+    """
+    if not bloco or not codigo:
+        return ""
+
+    # Remove prefixos de rótulo
+    limpo = re.sub(r"^(?:UO's|Programas|A[çc][õo]es)\s*:?\s*", "", bloco, flags=re.IGNORECASE).strip()
+
+    # Localiza "CODIGO - DESCRICAO" até o próximo código de 4 ou 5 dígitos seguido de hífen ou fim
+    padrao = re.compile(
+        rf"\b{re.escape(codigo)}\s*-\s*(.+?)(?=\b\d{{4,5}}\s*-|\b[XΧ]\.[XΧ]{{3}}\s*-|$)",
+        re.IGNORECASE | re.DOTALL,
+    )
+    m = padrao.search(limpo)
+    if not m:
+        return ""
+
+    desc = norm_espacos(m.group(1))
+    # Remove eventuais restos de códigos órfãos no final
+    desc = re.sub(r"\s*[-,]\s*$", "", desc).strip()
+    return desc
 
 
 def parse_emenda(item: dict) -> tuple[dict, list[str]]:
     txt = item["texto_bruto"]
     erros = []
 
-    protocolo = extrair_campo(r"Protocolo:\s*(\d+)", txt)
-    numero = extrair_campo(r"N[úu]mero:\s*(\d+)", txt)
-    data = extrair_campo(r"Data:\s*(\d{2}/\d{2}/\d{4})", txt)
-    hora = extrair_campo(r"Hora:\s*(\d{2}:\d{2})", txt)
-
-    # Recorta tabelas de Projeto Deduzido e Projeto Beneficiado
-    bloco_ded = extrair_campo(
-        r"PROJETO DEDUZIDO\s*(.*?)\s*PROJETO BENEFICIADO", txt, re.IGNORECASE | re.DOTALL
-    )
-    bloco_ben = extrair_campo(
-        r"PROJETO BENEFICIADO\s*(.*?)(?=PROGRAMA\s+\d{3,4}|A[ÇC][ÃA]O\s+\d{3,4}|TEXTO DA EMENDA:)",
-        txt,
-        re.IGNORECASE | re.DOTALL,
+    # 1. Cabeçalho numérico (entre início e UO's:)
+    cabecalho = txt.split("UO's:")[0] if "UO's:" in txt else txt[:350]
+    cabecalho_sem_labels = re.sub(
+        r"\b(?:Controle|Protocolo|Projeto\s+Deduzido|Projeto\s+Beneficiado|Valor)\b",
+        " ",
+        cabecalho,
+        flags=re.IGNORECASE,
     )
 
-    deduzidos = extrair_linhas_orcamento(bloco_ded)
-    beneficiados = extrair_linhas_orcamento(bloco_ben)
+    m_val = VALOR_RE.search(cabecalho_sem_labels)
+    valor_num = valor_br_para_float(m_val.group(0)) if m_val else 0.0
+    if not m_val:
+        erros.append("sem_valor")
 
-    if not deduzidos:
-        erros.append("sem_linha_projeto_deduzido")
-    if not beneficiados:
-        erros.append("sem_linha_projeto_beneficiado")
+    # Remove o valor e os PTs para isolar Controle / Protocolo e Fonte/Esfera
+    sem_val = VALOR_RE.sub(" ", cabecalho_sem_labels)
+    pts_encontrados = PT_CODE_RE.findall(sem_val)
+    sem_pts = PT_CODE_RE.sub(" ", sem_val)
 
-    # Programa e Ação beneficiados
-    m_prog = re.search(
-        r"PROGRAMA\s+(\d{3,4})\s*-\s*(.+?)(?=\n\s*A[ÇC][ÃA]O\s+\d{3,4}|\n\s*TEXTO DA EMENDA:)",
-        txt,
-        re.IGNORECASE | re.DOTALL,
-    )
-    programa_ben_num = m_prog.group(1).strip() if m_prog else ""
-    programa_ben_nome = norm_espacos(m_prog.group(2)) if m_prog else ""
-
-    m_acao = re.search(
-        r"A[ÇC][ÃA]O\s+(\d{3,4})\s*-\s*(.+?)(?=\n\s*TEXTO DA EMENDA:)",
-        txt,
-        re.IGNORECASE | re.DOTALL,
-    )
-    acao = f"{m_acao.group(1).strip()} - {norm_espacos(m_acao.group(2))}" if m_acao else ""
-
-    texto_emenda = extrair_campo(
-        r"TEXTO DA EMENDA:\s*(.+?)(?=\n\s*Justificativa:|\n\s*Entidade Beneficiada:|\n\s*Micro-regi[ãa]o:|\n\s*Autor:)",
-        txt,
-        re.IGNORECASE | re.DOTALL,
-    )
-    justificativa = extrair_campo(
-        r"Justificativa:\s*(.+?)(?=\n\s*Entidade Beneficiada:|\n\s*Micro-regi[ãa]o:|\n\s*Munic[íi]pio:|\n\s*Autor:)",
-        txt,
-        re.IGNORECASE | re.DOTALL,
-    )
-
-    entidade_bruta = extrair_campo(
-        r"Entidade Beneficiada:\s*(.+?)(?=\n\s*Micro-regi[ãa]o:|\n\s*Munic[íi]pio:|\n\s*Autor:)",
-        txt,
-        re.IGNORECASE | re.DOTALL,
-    )
-    cnpj = ""
-    instituicao = entidade_bruta
-    m_cnpj = re.match(r"^(\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2})\s*-\s*(.+)$", entidade_bruta)
-    if m_cnpj:
-        cnpj = m_cnpj.group(1)
-        instituicao = norm_espacos(m_cnpj.group(2))
-
-    # Micro-região e Município
-    microrregiao = ""
-    municipio = ""
-    m_loc = re.search(
-        r"Micro-regi[ãa]o:\s*(.+?)\s+Munic[íi]pio:\s*(.+?)(?=\n|$)", txt, re.IGNORECASE
-    )
-    if m_loc:
-        microrregiao = norm_espacos(m_loc.group(1))
-        municipio = norm_espacos(m_loc.group(2))
-    else:
-        municipio = extrair_campo(r"Munic[íi]pio:\s*(.+?)(?=\n|$)", txt)
-
-    # Autor e Partido
-    deputado = ""
-    partido = ""
-    m_aut = re.search(r"Autor:\s*(.+?)\s+Partido:\s*(.+?)(?=\n|$)", txt, re.IGNORECASE)
-    if m_aut:
-        deputado = norm_espacos(m_aut.group(1))
-        partido = norm_espacos(m_aut.group(2))
-    else:
-        deputado = extrair_campo(r"Autor:\s*(.+?)(?=\n|$)", txt)
-        partido = extrair_campo(r"Partido:\s*(.+?)(?=\n|$)", txt)
-
-    if not numero:
+    # Números inteiros restantes no cabeçalho: os dois primeiros são Controle e Protocolo
+    ints_cabecalho = re.findall(r"\b\d{1,5}\b", sem_pts)
+    numero_emenda = ints_cabecalho[0].lstrip("0") or ints_cabecalho[0] if ints_cabecalho else ""
+    if not numero_emenda:
         erros.append("sem_numero_emenda")
+
+    # 2. Blocos estruturados da tabela: UO's, Programas, Ações, Natureza, Fonte, Esfera
+    m_uos = re.search(r"UO's:\s*(.+?)(?=\n\s*Programas\s*:|\n\s*Texto\s*:)", txt, re.IGNORECASE | re.DOTALL)
+    bloco_uos = m_uos.group(1) if m_uos else ""
+
+    m_progs = re.search(r"Programas\s*:?\s*(.+?)(?=\n\s*A[çc][õo]es\s*:|\n\s*Texto\s*:)", txt, re.IGNORECASE | re.DOTALL)
+    bloco_progs = m_progs.group(1) if m_progs else ""
+
+    m_acoes = re.search(
+        r"A[çc][õo]es\s*:?\s*(.+?)(?=\n\s*Natureza\s+de\s+Despesa|\n\s*Fonte\s+de\s+Recurso|\n\s*Texto\s*:)",
+        txt,
+        re.IGNORECASE | re.DOTALL,
+    )
+    bloco_acoes = m_acoes.group(1) if m_acoes else ""
+
+    # Identifica qual PT é Deduzido (esquerda em UO's) e qual é Beneficiado (direita em UO's)
+    uos_na_linha = re.findall(r"\b(\d{5})\s*-", bloco_uos)
+    pt_ded = ""
+    pt_ben = ""
+    if len(pts_encontrados) >= 2:
+        if len(uos_na_linha) >= 2 and pts_encontrados[0].startswith(uos_na_linha[1]):
+            pt_ben, pt_ded = pts_encontrados[0], pts_encontrados[1]
+        else:
+            pt_ded, pt_ben = pts_encontrados[0], pts_encontrados[1]
+    elif len(pts_encontrados) == 1:
+        pt_ben = pts_encontrados[0]
+        erros.append("apenas_um_pt_encontrado")
+    else:
+        erros.append("sem_codigos_pt")
+
+    partes_ded = extrair_partes_pt(pt_ded)
+    partes_ben = extrair_partes_pt(pt_ben)
+
+    uo_ded_nome = extrair_nome_por_codigo(bloco_uos, partes_ded["uo"], partes_ben["uo"])
+    uo_ben_nome = extrair_nome_por_codigo(bloco_uos, partes_ben["uo"], partes_ded["uo"])
+
+    prog_ded_nome = extrair_nome_por_codigo(bloco_progs, partes_ded["programa"], partes_ben["programa"])
+    prog_ben_nome = extrair_nome_por_codigo(bloco_progs, partes_ben["programa"], partes_ded["programa"])
+
+    acao_ded_nome = extrair_nome_por_codigo(bloco_acoes, partes_ded["acao"], partes_ben["acao"])
+    acao_ben_nome = extrair_nome_por_codigo(bloco_acoes, partes_ben["acao"], partes_ded["acao"])
+
+    acao_beneficiada_full = (
+        f"{partes_ben['acao']} - {acao_ben_nome}".strip(" -")
+        if (partes_ben["acao"] or acao_ben_nome)
+        else ""
+    )
+    pt_ded_desc = " / ".join(
+        p
+        for p in [
+            f"{partes_ded['programa']} - {prog_ded_nome}".strip(" -") if partes_ded["programa"] else "",
+            f"{partes_ded['acao']} - {acao_ded_nome}".strip(" -") if partes_ded["acao"] else "",
+            f"UO {partes_ded['uo']} - {uo_ded_nome}".strip(" -") if partes_ded["uo"] else "",
+        ]
+        if p
+    )
+
+    # Natureza, Fonte e Esfera Beneficiadas
+    m_nat = re.search(
+        r"Natureza\s+de\s+Despesa\s*(?:\n\s*)?Beneficiada\s*:\s*(\d\.\d\.\d{2}\.\d{2}(?:\.\d{2})?)",
+        txt,
+        re.IGNORECASE,
+    )
+    nat_ben_num = m_nat.group(1).strip() if m_nat else ""
+
+    m_fonte = re.search(
+        r"Fonte\s+de\s+Recurso\s+Beneficiada\s*:\s*(\d{3,4})",
+        txt,
+        re.IGNORECASE,
+    )
+    fonte_num = m_fonte.group(1).strip() if m_fonte else ""
+
+    m_esfera = re.search(r"Esfera\s*:\s*([FSIO])\b", txt, re.IGNORECASE)
+    esfera = m_esfera.group(1).upper() if m_esfera else ""
+
+    # 3. Texto e Justificativa
+    m_texto = re.search(
+        r"\bTexto\s*:\s*(.+?)(?=\n\s*Justificativa\s*:|\n\s*Microrregi[ãa]o\s*:|\n\s*Autor\s*:)",
+        txt,
+        re.IGNORECASE | re.DOTALL,
+    )
+    texto_emenda = norm_espacos(m_texto.group(1)) if m_texto else ""
+
+    m_just = re.search(
+        r"\bJustificativa\s*:\s*(.+?)(?=\n\s*Microrregi[ãa]o\s*:|\n\s*Autor\s*:|\n\s*Entidade\s*:)",
+        txt,
+        re.IGNORECASE | re.DOTALL,
+    )
+    justificativa = norm_espacos(m_just.group(1)) if m_just else ""
+
+    # 4. Rodapé da emenda: Microrregião, Autor (Partido) e Entidade
+    cauda = txt[m_just.end():] if m_just else txt[-600:]
+
+    m_micro = re.search(
+        r"Microrregi[ãa]o\s*:\s*(.+?)(?=\s+Autor\s*:|\n|$)",
+        cauda,
+        re.IGNORECASE,
+    )
+    microrregiao = norm_espacos(m_micro.group(1)) if m_micro else ""
+
+    m_autor = re.search(
+        r"Autor\s*:\s*(.+?)(?=\n|$)",
+        cauda,
+        re.IGNORECASE,
+    )
+    autor_bruto = norm_espacos(m_autor.group(1)) if m_autor else item.get("deputado_secao", "")
+    deputado = autor_bruto
+    partido = ""
+    m_part = re.match(r"^(Dep\.\s+.+?)\s*\(([^)]+)\)\s*$", autor_bruto)
+    if m_part:
+        deputado = norm_espacos(m_part.group(1))
+        partido = norm_espacos(m_part.group(2))
+
+    m_ent = re.search(
+        r"Entidade\s*:\s*(.+?)(?=\n\s*Autor\s*:|\n\s*Microrregi[ãa]o\s*:|\n|$)",
+        cauda,
+        re.IGNORECASE,
+    )
+    entidade = norm_espacos(m_ent.group(1)) if m_ent else ""
+
+    # Extrai CNPJ caso apareça na Entidade, no Texto ou na Justificativa
+    cnpj = ""
+    for fonte_cnpj in (entidade, texto_emenda, justificativa):
+        m_c = CNPJ_RE.search(fonte_cnpj)
+        if m_c:
+            cnpj = m_c.group(0)
+            break
+
     if not deputado:
         erros.append("sem_deputado")
-
-    valor_total = round(sum(r["valor_num"] for r in beneficiados), 2) if beneficiados else (
-        round(sum(r["valor_num"] for r in deduzidos), 2) if deduzidos else 0.0
-    )
+    if not texto_emenda:
+        erros.append("sem_texto_emenda")
 
     registro = {
         "indice_bloco": item["indice_bloco"],
         "pagina_inicial": item["pagina_inicial"],
-        "protocolo": protocolo,
-        "numero_emenda": numero,
-        "data": data,
-        "hora": hora,
-        "valor": valor_total,
-        "acao": acao,
+        "numero_emenda": numero_emenda,
+        "valor": valor_num,
+        "acao": acao_beneficiada_full,
         "texto_emenda": texto_emenda,
         "justificativa": justificativa,
         "deputado": deputado,
         "partido": partido,
         "microrregiao": microrregiao,
-        "municipio": municipio,
+        "entidade_declarada": entidade,
         "cnpj": cnpj,
-        "instituicao": instituicao,
-        "fonte_numero": " | ".join(dict.fromkeys(r["fonte"] for r in beneficiados)) or " | ".join(
-            dict.fromkeys(r["fonte"] for r in deduzidos)
-        ),
-        "programa_beneficiado_numero": programa_ben_num,
-        "programa_beneficiado_nome": programa_ben_nome,
-        "pt_beneficiado_numero": " | ".join(dict.fromkeys(r["pt"] for r in beneficiados)),
-        "uo_beneficiada": " | ".join(dict.fromkeys(r["uo"] for r in beneficiados)),
-        "natureza_beneficiada_numero": " | ".join(dict.fromkeys(r["natureza"] for r in beneficiados)),
-        "pt_deduzido_numero": " | ".join(dict.fromkeys(r["pt"] for r in deduzidos)),
-        "uo_deduzida": " | ".join(dict.fromkeys(r["uo"] for r in deduzidos)),
-        "natureza_deduzida_numero": " | ".join(dict.fromkeys(r["natureza"] for r in deduzidos)),
-        "multiplos_deduzidos": len(deduzidos) > 1,
-        "multiplos_beneficiados": len(beneficiados) > 1,
-        "texto_possivelmente_truncado": bool(re.search(r"&[a-z]{1,6}$", texto_emenda, re.IGNORECASE)),
+        "fonte_numero": fonte_num,
+        "esfera": esfera,
+        "programa_beneficiado_numero": partes_ben["programa"],
+        "programa_beneficiado_nome": prog_ben_nome,
+        "uo_beneficiada_numero": partes_ben["uo"],
+        "uo_beneficiada_nome": uo_ben_nome,
+        "pt_beneficiado_numero": pt_ben,
+        "natureza_beneficiada_numero": nat_ben_num,
+        "pt_deduzido_numero": pt_ded,
+        "pt_deduzido_nome_pdf": pt_ded_desc,
+        "natureza_deduzida_numero": "",
     }
     return registro, erros
 
@@ -191,7 +271,7 @@ def main() -> None:
                         "numero_emenda": reg["numero_emenda"],
                         "pagina_inicial": item["pagina_inicial"],
                         "erros": errs,
-                        "amostra": item["texto_bruto"][:400],
+                        "amostra": item["texto_bruto"][:450],
                     }
                 )
 
