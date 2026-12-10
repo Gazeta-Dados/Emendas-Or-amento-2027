@@ -37,11 +37,14 @@ def normalizar_url_download(url: str) -> str:
 
 
 def localizar_pdf_local() -> Path | None:
-    """Procura qualquer arquivo PDF colocado manualmente na pasta input/."""
-    if not INPUT_DIR.exists():
-        return None
-    pdfs = sorted(INPUT_DIR.glob("*.pdf"))
-    return pdfs[0] if pdfs else None
+    """Procura qualquer arquivo PDF colocado na pasta input/ ou na raiz do repositório."""
+    if INPUT_DIR.exists():
+        pdfs_input = sorted(INPUT_DIR.glob("*.pdf"))
+        if pdfs_input:
+            return pdfs_input[0]
+
+    pdfs_raiz = sorted(Path(".").glob("*.pdf"))
+    return pdfs_raiz[0] if pdfs_raiz else None
 
 
 def gravar_stream_pdf(resp: requests.Response, destino: Path) -> None:
@@ -183,7 +186,7 @@ def main() -> None:
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
 
-    # 1. Prioridade máxima: PDF enviado localmente na pasta input/
+    # 1. Prioridade máxima: PDF enviado localmente na pasta input/ ou na raiz
     pdf_local = localizar_pdf_local()
     if pdf_local is not None:
         print(f"[Bloco 1] PDF local detectado em {pdf_local}")
@@ -195,14 +198,14 @@ def main() -> None:
             if manifest_antigo.get("sha256") == novo_hash:
                 print("[Bloco 1] SHA-256 inalterado. Reaproveitando paginas.jsonl existente.")
                 PDF_TEMP_PATH.unlink(missing_ok=True)
-                if cfg.get("remover_pdf_input_apos_extrair", True):
+                if cfg.get("remover_pdf_input_apos_extrair", False):
                     pdf_local.unlink(missing_ok=True)
                 return
 
         extrair_paginas(PDF_TEMP_PATH, f"local:{pdf_local.name}", novo_hash)
         PDF_TEMP_PATH.unlink(missing_ok=True)
 
-        if cfg.get("remover_pdf_input_apos_extrair", True):
+        if cfg.get("remover_pdf_input_apos_extrair", False):
             pdf_local.unlink(missing_ok=True)
             print(f"[Bloco 1] Arquivo temporário {pdf_local} removido após extração.")
         return
