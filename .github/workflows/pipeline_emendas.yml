@@ -73,17 +73,19 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          # Garante que a pasta data existe antes de adicionar ao stage
+          # Adiciona ao stage as pastas data e input, se existirem
           if [ -d "data" ]; then
             git add data/
-            if [ -d "input" ]; then git add -A input/; fi logo abaixo de git add data/
+          fi
+          if [ -d "input" ]; then
+            git add -A input/
           fi
 
           # Só cria commit se houver alterações reais nos arquivos
-      if ! git diff --staged --quiet; then
-        git commit -m "Atualiza dados das emendas (${{ inputs.bloco }})"
-        git pull --rebase
-        git push
-      else
-        echo "Nenhuma alteração detectada para commitar."
-      fi
+          if ! git diff --staged --quiet; then
+            git commit -m "Atualiza dados das emendas (${{ inputs.bloco }})"
+            git pull --rebase
+            git push
+          else
+            echo "Nenhuma alteração detectada para commitar."
+          fi
