@@ -1,1 +1,627 @@
-{}
+{
+  "02166603000193": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO BENEFICENTE NOSSA SENHORA DA PENHA"
+  },
+  "35964170000170": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "INSTITUTO ANA PAULA"
+  },
+  "01308448000130": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "BOM DE BOLA, CRAQUE NA ESCOLA, COM DEUS NO CORACAO"
+  },
+  "27108380000139": {
+    "codigo_natureza_juridica": "3069",
+    "natureza_juridica": "Fundação Privada",
+    "razao_social": "FUNDACAO HOSPITAL MATERNIDADE SAO CAMILO"
+  },
+  "07410175000116": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "PROJETO FONTE DE AGUA DOCE (PROFAD)"
+  },
+  "33654862000197": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO DE PROTECAO E VALORIZACAO DA VIDA ANIMAL PATA AMIGA PEDRO CANARIO"
+  },
+  "27868835000114": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "HOSPITAL APOSTOLO PEDRO"
+  },
+  "27187087000104": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "SANTA CASA DE MISERICORDIA DE CACHOEIRO DE ITAPEMIRIM"
+  },
+  "17012886000196": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "PROJETO BEM ME QUER FELIZ"
+  },
+  "08708431000119": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ESCOLINHA DE FUTEBOL DO ARIZINHO"
+  },
+  "09558780000326": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "A.A.T.R - ASSOCIACAO DE APOIO TERAPEUTICO REVIVER"
+  },
+  "27193705000129": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "HOSPITAL EVANGELICO DE CACHOEIRO DE ITAPEMIRIM"
+  },
+  "09374275000160": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "INSTITUTO NOVO VIVER"
+  },
+  "23023553000165": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "INSTITUTO REFUGIO"
+  },
+  "49918251000149": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO RECREATIVA E ESPORTIVA MIMOSENSE (AREM)"
+  },
+  "46840669000192": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "PROSPERIDADE FUTEBOL CLUBE FEMININO"
+  },
+  "21161035000182": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "GRUPO ELA DE TEATRO"
+  },
+  "31726755000100": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO DAS CRIANCAS DE CASTELO"
+  },
+  "11151725000105": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO CAPIXABA DE ESPORTE E LAZER"
+  },
+  "27060433000199": {
+    "codigo_natureza_juridica": "3131",
+    "natureza_juridica": "Entidade Sindical",
+    "razao_social": "OCB/ES-SIND E ORG DAS COOPERATIVAS BRASILEIRAS DO EST DO ES"
+  },
+  "45698710000175": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "INSTITUTO CAPIXABA DE ACAO SOCIAL E CULTURAL - INSTITUTO CULTURA VIVA"
+  },
+  "06086810000199": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO CAPIXABA DE ESPORTES, CULTURA E ARTE PARA O DESENVOLVIMENTO SOCIAL - ACECADS"
+  },
+  "08440478000144": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO DE PAIS E AMIGOS DOS EXCEPCIONAIS DE VIANA"
+  },
+  "09473443000174": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "LIGA INDEPENDENTE DAS ESCOLAS DE SAMBA DO GRUPO ESPECIAL"
+  },
+  "22458187000104": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO DAS MICRO E PEQUENAS EMPRESAS E EMPREENDEDORES INDIVIDUAIS DA GRANDE GOIABEIRAS E DO ESPIRITO SANTO"
+  },
+  "10227671000143": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "INSTITUTO CULTURA, ESPORTE E COMPANHIA"
+  },
+  "29627328000114": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "INSTITUTO DE ESPORTE, SERVICO SOCIAL E VALORIZACAO DA VIDA - IESV"
+  },
+  "07786661000133": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "INSTITUTO ELLOS DE INCLUSAO SOCIAL"
+  },
+  "28522779000124": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "GREMIO RECREATIVO ESCOLA DE SAMBA PEGA NO SAMBA"
+  },
+  "41418269000170": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO ESPIRITO SANTENSE DE ESPORTES, CULTURA E TURISMO - AESECT"
+  },
+  "22575579000153": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "INSTITUTO SOCIAL JARDIM DAS ACACIAS"
+  },
+  "28483204000140": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "GREMIO RECREATIVO CULTURAL ESPORTIVO SOCIAL ESCOLA DE SAMBA INDEPENDENTE DE BOA VISTA"
+  },
+  "09112911000185": {
+    "codigo_natureza_juridica": "2143",
+    "natureza_juridica": "Cooperativa",
+    "razao_social": "COOPERATIVA DOS PRODUTORES RURAIS DO VALE DO BENEVENTE - COOPRUVAB"
+  },
+  "17893299000153": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "INSTITUTO ALFA SART"
+  },
+  "27097229002439": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "MOVIMENTO DE EDUCACAO PROMOCIONAL DO ESPIRITO SANTO"
+  },
+  "05528315000120": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ACADEMIA IUNENSE DE LETRAS - AIL"
+  },
+  "34711102000137": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "INSTITUTO SALOMAO VIX"
+  },
+  "05751542000110": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "UNIVERSIDADE PARA TODOS"
+  },
+  "32184784000141": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "IMAFA - INSTITUTO DE MEIO AMBIENTE, FISCALIZACAO E ASSISTENCIA"
+  },
+  "12609686000100": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO DE INTERVENCAO FAMILIAR DO ESPIRITO SANTO - INTERFAMI"
+  },
+  "36328839000109": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "GREMIO RECREATIVO ESCOLA DE SAMBA UNIDOS DE BARREIROS"
+  },
+  "27965033000122": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "INSTITUTO DE DESENVOLVIMENTO DO ESPIRITO SANTO"
+  },
+  "64003917000122": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "AGENCIA DE DESENVOLVIMENTO ECONOMICO, SOCIAL E CULTURAL MULHER QUE LIDERA - ADESC-MQL"
+  },
+  "43381959000127": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO SALVAMAR AMBIENTAL"
+  },
+  "27097229001890": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "MOVIMENTO DE EDUCACAO PROMOCIONAL DO ESPIRITO SANTO"
+  },
+  "57630252000111": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO DOS PRODUTORES RURAIS DE CORREGO TAQUARAL"
+  },
+  "18415773000102": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ORGANIZACAO DA SOCIEDADE CIVIL DE INTERESSE PUBLICO PARA PROTECAO DE ANIMAIS ABANDONADOS E MALTRATADOS DENOMINADA PATAS CARENTES"
+  },
+  "30212963000110": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO CULTURAL CHEGOU O QUE FALTAVA"
+  },
+  "20641124000163": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO MUNDO MODERNO DE FUTSAL"
+  },
+  "27097229000142": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "MOVIMENTO DE EDUCACAO PROMOCIONAL DO ESPIRITO SANTO"
+  },
+  "01938015000168": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "CONSELHO DE ESCOLA DA ESCOLA MUNICIPAL DE ENSINO FUNDAMENTAL MANOEL CARLOS DE MIRANDA"
+  },
+  "27353499000177": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "APAE - ASSOCIACAO DE PAIS E AMIGOS DOS EXCEPCIONAIS"
+  },
+  "27502715000107": {
+    "codigo_natureza_juridica": "3069",
+    "natureza_juridica": "Fundação Privada",
+    "razao_social": "FUND SOCIAL RURAL DE COLATINA"
+  },
+  "13769132000124": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "SOCIEDADE PROVEDORA DA SANTA CASA DE MISERICORDIA DE COLATINA"
+  },
+  "27493956000129": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "LAR IRMA SCHEILLA"
+  },
+  "27086438000190": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "CASA DO VOVO SIMEAO"
+  },
+  "18956901000117": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "INSTITUTO KYOKUSHIN DE DESENVOLVIMENTO ESPORTIVO E SOCIAL"
+  },
+  "28137925000106": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO FEMININA DE EDUCACAO E COMBATE AO CANCER"
+  },
+  "28127926000161": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO EVANGELICA BENEFICENTE ESPIRITO-SANTENSE - AEBES"
+  },
+  "27192590000158": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "HOSPITAL INFANTIL FRANCISCO DE ASSIS"
+  },
+  "36033918000184": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "RECANTO DOS IDOSOS SANTO ANTONIO - RISA"
+  },
+  "46045365000214": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "CASA DOS MENORES DE CAMPINAS"
+  },
+  "07544749000149": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "INSTITUTO VOVO CHIQUINHO"
+  },
+  "11301977000165": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO CRESCER COM VIVER"
+  },
+  "48555775008991": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "OBRA SOCIAL NOSSA SENHORA DA GLORIA - FAZENDA DA ESPERANCA"
+  },
+  "29806183000119": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO DE PAIS E AMIGOS DE PESSOAS COM SINDROME DE DOWN DE CARIACICA - CARIACICA DOWN"
+  },
+  "24784298000136": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO ALEF BET"
+  },
+  "28165272000160": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "SOCIEDADE DE ASSISTENCIA A VELHICE DESAMPARADA"
+  },
+  "27993427000275": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "CASA DE NOSSA SENHORA APARECIDA"
+  },
+  "27638436000167": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "SOCIEDADE BENEFICENTE E CULTURAL DE MONTANHA"
+  },
+  "28403913000178": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "SANTA CASA DE MISERICORDIA DE CASTELO"
+  },
+  "09263239000129": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "APAC - ASSOCIACAO DE PREVENCAO E ATENCAO AO CANCER"
+  },
+  "27472265000149": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "LAR DO IDOSO ABRIGO DE LUZ"
+  },
+  "08729763000180": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "LAR DA FRATERNIDADE DE LINHARES"
+  },
+  "54423933000110": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ACCEL ASSOCIACAO CAPIXABA DE CULTURA, ESPORTE E LAZER"
+  },
+  "50834659000111": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO BORA APRENDER"
+  },
+  "08475487000170": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO CAPIXABA DE MUSICOS PROFISSIONAIS - ACAMP"
+  },
+  "27388271000112": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "FEDERACAO ESPIRITOS SANTENSE DE TENIS"
+  },
+  "01685207000100": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "FEDERACAO CAPIXABA DE IATISMO"
+  },
+  "17092157000197": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO CAPIXABA DE BEACH TENNIS - ACBT"
+  },
+  "55725853000182": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "INSTITUTO ENGRENA"
+  },
+  "22715925000151": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "FEDERACAO CAPIXABA DE JIU-JITSU ESPORTIVO"
+  },
+  "49605270000115": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "AAFAAES - ASSOCIACAO DE APOIO A FAMILIA DE AUTISTA E AFINS DO ESPIRITO SANTO"
+  },
+  "36046068000159": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO DE PAIS E AMIGOS DOS EXCEPCIONAIS DE CARIACICA"
+  },
+  "36764483000148": {
+    "codigo_natureza_juridica": "3069",
+    "natureza_juridica": "Fundação Privada",
+    "razao_social": "ASSOCIACAO DESPORTIVA, CULTURAL E SOCIAL SANTANENSE"
+  },
+  "35963941000105": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO UNIAO FUTEBOL CLUBE"
+  },
+  "27400100000161": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "OBRA SOCIAL CRISTO REI"
+  },
+  "07720164000132": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "AGENCIA DE DESENVOLVIMENTO SOCIAL JOVEM"
+  },
+  "30960488000160": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO COMUNITARIA DE SAO TORQUATO - ACST"
+  },
+  "24854742000142": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO BENEFICENTE BEM AMAR (ABBA)"
+  },
+  "50668236000179": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "INSTITUTO SABER - IS"
+  },
+  "39390158000150": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "AAML - ASSOCIACAO ALBERGUE MARTIM LUTERO"
+  },
+  "04728992000129": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO DE VETERANOS E AMIGOS DE BASQUETE DO ESPIRITO SANTO - AVAB-ES"
+  },
+  "07060966000163": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "CENTRO DE DESENVOLVIMENTO DO AGRONEGOCIO - CEDAGRO"
+  },
+  "31720543000107": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO DE PAIS E AMIGOS DOS EXCEPCIONAIS"
+  },
+  "27081629000160": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "SANTA CASA DE MISERICORDIA JESUS MARIA JOSE"
+  },
+  "00675142000159": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO DE ATENDIMENTO A CRIANCA, ADOLESCENTE E MATERNIDADE"
+  },
+  "04850464000148": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "MOTO CLUBE DE MUNIZ FREIRE"
+  },
+  "33324903000187": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO DO FESTIVAL DE VIOLA DE MUNIZ FREIRE AFEVI-MF"
+  },
+  "45032979000118": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO DOS AGRICULTORES FAMILIARES DA LOCALIDADE DE ESCRITORIO E ADJACENCIAS"
+  },
+  "27368794000105": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO DE PAIS E AMIGOS DOS EXCEPCIONAIS DE ALEGRE"
+  },
+  "58392054000120": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO DE MAES E AMIGOS DE AUTISTAS DE MUNIZ FREIRE"
+  },
+  "35282824000186": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO ANJOS DO BEM DE MUNIZ FREIRE (AABMF)"
+  },
+  "07575940000158": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO DOS PRODUTORES DE CAFE DE QUALIDADE DE MUNIZ FREIRE"
+  },
+  "07451486000123": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO DOS AGRICULTORES FAMILIARES E ASSALARIADOS RURAIS DE GUARIBU"
+  },
+  "27686179000139": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "SANTA CASA DE MISERICORDIA DE GUACUI"
+  },
+  "10653530000273": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO AMIGOS DA JUSTICA CIDADANIA, EDUCACAO E ARTE"
+  },
+  "22152561000149": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO VIDAS"
+  },
+  "27727452000126": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO DE BENEFICENCIA E CULTURA DE JOAO NEIVA"
+  },
+  "01079683000187": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO PESTALOZZI DE AGUIA BRANCA"
+  },
+  "49093051000102": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO DE PAIS E AMIGOS DO AUTISTA DE ITAPEMIRIM E REGIAO LITORAL SUL ES - AUTITA"
+  },
+  "36404465000155": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO PESTALOZZI DE MARECHAL FLORIANO"
+  },
+  "05588213000108": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO DE PAIS E AMIGOS DOS EXCEPCIONAIS DE DOMINGOS MARTINS - APAE"
+  },
+  "27256445000193": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO DE PAIS E AMIGOS DOS EXCEPCIONAIS"
+  },
+  "36113888000116": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "PROJETO NEEMIAS"
+  },
+  "05677450000137": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO DE PAIS E AMIGOS DOS EXCEPCIONAIS DE VILA VALERIO"
+  },
+  "53649363000119": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO CULTURAL KUSTELAO"
+  },
+  "30960629000144": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO RECREATIVA E CULT MOCIDADE UNIDA DA GLORIA"
+  },
+  "42022934000174": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ARCA LIGA DE JUDO E DESPORTO DO ESPIRITO SANTO"
+  },
+  "43767403000173": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "FEDERACAO CAPIXABA DE BEACH SOCCER"
+  },
+  "23976271000182": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "INSTITUTO DE APOIO CULTURAL SOCIAL E EMPREENDEDORISMO AS COMUNIDADES DO ESPIRITO SANTO MARIA HELENA - INSTITUTO MAO NA MASSA"
+  },
+  "53740169000144": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "INSTITUTO CAPIXABA DE EVENTOS E ECOTURISMO"
+  },
+  "50908452000144": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "ASSOCIACAO ESPORTIVA GAROTO SONHADOR"
+  },
+  "40240068000162": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "INSTITUTO CAPIXABA ESPORTIVO"
+  },
+  "14186337000140": {
+    "codigo_natureza_juridica": "3999",
+    "natureza_juridica": "Associação Privada",
+    "razao_social": "REDE AMOR E COMPAIXAO"
+  }
+}

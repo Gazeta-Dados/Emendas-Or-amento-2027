@@ -1,17 +1,76 @@
 {
-  "gerado_em": "2026-12-10T18:17:16.978970+00:00",
+  "gerado_em": "2026-12-10T19:04:14.696444+00:00",
   "total_emendas_extraidas": 2000,
   "valor_total_reais": 437018197.26,
   "deputados_conferidos": 30,
   "deputados_com_divergencia": 0,
   "observacao_natureza_deduzida": "O relatório 'EMENDAS POR AUTOR (GERAL)' da Ales informa apenas a Natureza de Despesa Beneficiada; por isso as duas colunas de Natureza deduzida permanecem em branco.",
   "por_natureza_instituicao": {
-    "": 2000
+    "ONG": 1525,
+    "Pública": 463,
+    "Privada": 9,
+    "Revisar": 3
   },
   "top_15_municipios": [
     [
-      "",
-      2000
+      "Não especificado",
+      745
+    ],
+    [
+      "Vitória",
+      106
+    ],
+    [
+      "Serra",
+      57
+    ],
+    [
+      "Cachoeiro de Itapemirim",
+      56
+    ],
+    [
+      "Iúna",
+      52
+    ],
+    [
+      "Cariacica",
+      40
+    ],
+    [
+      "Vila Velha",
+      37
+    ],
+    [
+      "Colatina",
+      34
+    ],
+    [
+      "Mimoso do Sul",
+      29
+    ],
+    [
+      "Guaçuí",
+      28
+    ],
+    [
+      "Estadual / Abrangência geral",
+      27
+    ],
+    [
+      "Ecoporanga",
+      25
+    ],
+    [
+      "Muniz Freire",
+      23
+    ],
+    [
+      "Aracruz",
+      22
+    ],
+    [
+      "Santa Maria de Jetibá",
+      20
     ]
   ],
   "vazios_por_coluna_principal": {
@@ -20,17 +79,17 @@
     "Texto da emenda": 0,
     "Deputado": 0,
     "Partido": 0,
-    "Município contemplado": 2000,
-    "Instituição contemplada": 2000,
-    "Natureza da instituição": 2000,
-    "Fonte (nome)": 2000,
+    "Município contemplado": 0,
+    "Instituição contemplada": 0,
+    "Natureza da instituição": 0,
+    "Fonte (nome)": 1,
     "Fonte (número)": 1,
     "Número da emenda (número)": 0,
     "Programa beneficiado (nome)": 3,
     "Programa beneficiado (número)": 3,
-    "Natureza do programa beneficiado (nome)": 2000,
+    "Natureza do programa beneficiado (nome)": 0,
     "Natureza do programa beneficiado (número)": 0,
-    "Programa de trabalho deduzido (nome)": 2000,
+    "Programa de trabalho deduzido (nome)": 0,
     "Programa de trabalho deduzido (número)": 0,
     "Natureza deduzida (nome)": 2000,
     "Natureza deduzida (número)": 2000
