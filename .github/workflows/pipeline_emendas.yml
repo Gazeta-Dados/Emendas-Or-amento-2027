@@ -1,63 +1,93 @@
 name: Pipeline Emendas Orçamento ES 2027
 
 on:
-  workflow_dispatch:
-    inputs:
-      bloco:
-        description: "Qual bloco executar?"
-        required: true
-        default: "todos"
-        type: choice
-        options:
-          - todos
-          - 01_ingest
-          - 02_split
-          - 03_parse
-          - 04_enrich
-          - 05_build
+
+Permite disparo manual na aba "Actions" do GitHub escolhendo qual bloco rodar
+
+workflow_dispatch:
+inputs:
+bloco:
+description: "Qual bloco do pipeline você deseja executar?"
+required: true
+default: "todos"
+type: choice
+options:
+- todos
+- 01_ingest
+- 02_split
+- 03_parse
+- 04_enrich
+- 05_build
+- 04_e_05
+
+Permissão necessária para que o GitHub Actions consiga fazer commit e push na branch
 
 permissions:
-  contents: write
+contents: write
+
+Evita execuções simultâneas que possam gerar conflito de commit nos arquivos de dados
+
+concurrency:
+group: pipeline-emendas-es-2027
+cancel-in-progress: false
 
 jobs:
-  executar:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout do repositório
-        uses: actions/checkout@v4
+executar:
+runs-on: ubuntu-latest
+# Tempo limite generoso para cobrir a primeira rodada com consultas de CNPJ
+timeout-minutes: 45
 
-      - name: Configurar Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
+steps:
+  - name: Checkout do repositório
+    uses: actions/checkout@v4
 
-      - name: Instalar dependências
-        run: pip install -r requirements.txt
+  - name: Configurar Python 3.11
+    uses: actions/setup-python@v5
+    with:
+      python-version: "3.11"
 
-      - name: Bloco 1 - Coleta e extração do PDF
-        if: inputs.bloco == 'todos' || inputs.bloco == '01_ingest'
-        run: python scripts/01_ingest_pdf.py
+  - name: Instalar dependências Python
+    run: |
+      python -m pip install --upgrade pip
+      pip install -r requirements.txt
 
-      - name: Bloco 2 - Recorte das emendas
-        if: inputs.bloco == 'todos' || inputs.bloco == '02_split'
-        run: python scripts/02_split_emendas.py
+  - name: Bloco 1 - Coleta do PDF e extração bruta por página
+    if: ${{ inputs.bloco == 'todos' || inputs.bloco == '01_ingest' }}
+    run: python scripts/01_ingest_pdf.py
 
-      - name: Bloco 3 - Extração estrutural
-        if: inputs.bloco == 'todos' || inputs.bloco == '03_parse'
-        run: python scripts/03_parse_estrutural.py
+  - name: Bloco 2 - Recorte individual das emendas
+    if: ${{ inputs.bloco == 'todos' || inputs.bloco == '02_split' }}
+    run: python scripts/02_split_emendas.py
 
-      - name: Bloco 4 - Enriquecimento (dicionários e CNPJ)
-        if: inputs.bloco == 'todos' || inputs.bloco == '04_enrich'
-        run: python scripts/04_enrich_entidades.py
+  - name: Bloco 3 - Extração estrutural por regex
+    if: ${{ inputs.bloco == 'todos' || inputs.bloco == '03_parse' }}
+    run: python scripts/03_parse_estrutural.py
 
-      - name: Bloco 5 - Consolidação e auditoria
-        if: inputs.bloco == 'todos' || inputs.bloco == '05_build'
-        run: python scripts/05_build_outputs.py
+  - name: Bloco 4 - Enriquecimento (dicionários e classificação de CNPJ)
+    if: ${{ inputs.bloco == 'todos' || inputs.bloco == '04_enrich' || inputs.bloco == '04_e_05' }}
+    run: python scripts/04_enrich_entidades.py
 
-      - name: Commit automático dos arquivos gerados
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/
-          git diff --staged --quiet || git commit -m "Atualiza dados emendas (${{ inputs.bloco }})"
-          git push
+  - name: Bloco 5 - Consolidação do CSV/JSON final e auditoria
+    if: ${{ inputs.bloco == 'todos' || inputs.bloco == '05_build' || inputs.bloco == '04_e_05' }}
+    run: python scripts/05_build_outputs.py
+
+  - name: Commit e push automático dos arquivos gerados
+    run: |
+      # Configura a identidade do bot do GitHub Actions
+      git config user.name "github-actions[bot]"
+      git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      # Garante que a pasta data existe antes de adicionar ao stage
+      if [ -d "data" ]; then
+        git add data/
+      fi
+
+      # Só cria commit e envia se houver alterações reais nos arquivos
+      if ! git diff --staged --quiet; then
+        git commit -m "Atualiza dados das emendas (${{ inputs.bloco }})"
+        # Sincroniza caso algum arquivo de config tenha sido editado durante a execução
+        git pull --rebase
+        git push
+      else
+        echo "Nenhuma alteração detectada em data/. Nada para commitar."
+      fi
