@@ -1,8 +1,8 @@
 {
 "nome_projeto": "emendas_orcamento_es_2027",
+"pdf_url_alternativa": "",
 "pdf_url": "https://www.al.es.gov.br/appdata/anexos_internet/DiariosPDF/2026/DPL______04.12.2026_C.pdf",
-"pdf_url_alternativa": "https://github.com/Gazeta-Dados/Emendas-Or-amento-2027/releases/download/v1.0-pdf/DPL______21.11.2023_C.pdf",
-"remover_pdf_input_apos_extrair": true,
+"remover_pdf_input_apos_extrair": false,
 "usar_api_cnpj": true,
 "delay_api_cnpj_seg": 0.6
 }
