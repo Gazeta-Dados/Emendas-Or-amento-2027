@@ -1,6 +1,7 @@
 {
-  "pdf_url": "https://github.com/Gazeta-Dados/Emendas-Or-amento-2027/releases/download/v1.0-pdf/DPL______21.11.2023_C.pdf",
-  "sha256": "4dc6a056e063953fd16d76fe345acfab2c37f89469461c4cd03751e836312be0",
-  "total_paginas": 1483,
-  "atualizado_em": "2026-12-10T16:19:16.044790+00:00"
+  "origem": "local:LOA_10_11_2026_Emendas_por_Autor_370.pdf",
+  "sha256": "5eefc6e2bae30ba1f7141a7751838c23f41954f4aa7556bb14aab4737c908848",
+  "total_paginas": 1038,
+  "paginas_com_texto": 1038,
+  "atualizado_em": "2026-12-10T16:38:14.355162+00:00"
 }
