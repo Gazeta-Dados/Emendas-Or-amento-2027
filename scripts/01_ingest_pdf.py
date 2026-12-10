@@ -98,7 +98,6 @@ def baixar_com_contorno_bloqueio(url: str, destino: Path) -> str:
         "Accept": "application/pdf,*/*;q=0.8",
     }
 
-    # 1. Tentativa direta (timeout curto de conexão para falhar rápido se houver bloqueio de IP)
     print(f"[Bloco 1] Tentativa 1 (direta): {url_final}")
     try:
         with requests.get(url_final, headers=headers, timeout=(15, 180), stream=True) as resp:
@@ -107,7 +106,6 @@ def baixar_com_contorno_bloqueio(url: str, destino: Path) -> str:
     except Exception as exc:
         print(f"  -> Falhou na conexão direta ({type(exc).__name__}). Tentando relays...")
 
-    # 2. Tentativa via relays públicos (evita faixa de IP do GitHub/Azure)
     relays = [
         ("CodeTabs", f"https://api.codetabs.com/v1/proxy?quest={quote(url_final, safe='')}"),
         ("AllOrigins", f"https://api.allorigins.win/raw?url={quote(url_final, safe='')}"),
@@ -122,7 +120,6 @@ def baixar_com_contorno_bloqueio(url: str, destino: Path) -> str:
         except Exception as exc:
             print(f"  -> Relay {nome_relay} indisponível ({type(exc).__name__}).")
 
-    # 3. Tentativa via proxies públicos situados no Brasil
     proxies_br = buscar_proxies_br(limite=25)
     print(f"[Bloco 1] Tentativa 3: testando {len(proxies_br)} proxies públicos do Brasil...")
     for idx, proxy in enumerate(proxies_br, start=1):
@@ -163,8 +160,7 @@ def extrair_paginas(pdf_path: Path, origem: str, novo_hash: str) -> None:
 
     if total_paginas > 0 and paginas_com_texto == 0:
         raise RuntimeError(
-            "O PDF extraído não possui camada de texto selecionável (arquivo em formato de imagem). "
-            "Use o PDF original do Diário Oficial."
+            "O PDF extraído não possui camada de texto selecionável (arquivo em formato de imagem)."
         )
 
     manifest = {
@@ -199,19 +195,22 @@ def main() -> None:
             if manifest_antigo.get("sha256") == novo_hash:
                 print("[Bloco 1] SHA-256 inalterado. Reaproveitando paginas.jsonl existente.")
                 PDF_TEMP_PATH.unlink(missing_ok=True)
+                if cfg.get("remover_pdf_input_apos_extrair", True):
+                    pdf_local.unlink(missing_ok=True)
                 return
 
         extrair_paginas(PDF_TEMP_PATH, f"local:{pdf_local.name}", novo_hash)
         PDF_TEMP_PATH.unlink(missing_ok=True)
 
-        # Remove o PDF da pasta input/ após extrair para não manter binário pesado no Git
         if cfg.get("remover_pdf_input_apos_extrair", True):
             pdf_local.unlink(missing_ok=True)
             print(f"[Bloco 1] Arquivo temporário {pdf_local} removido após extração.")
         return
 
-    # 2. Segunda opção: URL alternativa (GitHub Release / Google Drive) ou URL da Ales
+    # 2. Segunda opção: URL alternativa ou URL oficial
     url_alt = (cfg.get("pdf_url_alternativa") or "").strip()
+    if url_alt.startswith("COLE_AQUI"):
+        url_alt = ""
     url_oficial = (cfg.get("pdf_url") or "").strip()
     url_alvo = url_alt if url_alt else url_oficial
 
@@ -225,10 +224,6 @@ def main() -> None:
         print("\n" + "=" * 72)
         print("[Bloco 1] NÃO FOI POSSÍVEL BAIXAR O PDF AUTOMATICAMENTE")
         print(f"Motivo: {exc}")
-        print("Se o arquivo for muito grande para relays/proxies gratuitos:")
-        print("  Opção A: Faça upload do PDF na pasta 'input/' do repositório e rode o Bloco 1.")
-        print("  Opção B: Suba o PDF em uma 'Release' do GitHub (até 2 GB) e cole o link")
-        print("           em 'pdf_url_alternativa' no arquivo config/fontes.json.")
         print("=" * 72 + "\n")
         raise SystemExit(1) from exc
 
